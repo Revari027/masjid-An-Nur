@@ -3,26 +3,129 @@
 import { useEffect, useState } from "react";
 
 const members = [
-  { uid: 1, id: "Ketua Remaja Masjid", name: "Achmad Fauzan", quote: "Sesungguhnya Allah tidak mengubah keadaan suatu kaum sebelum mereka mengubah keadaan diri mereka sendiri." },
-  { uid: 2, id: "Wakil Ketua Remaja Masjid", name: "Akmal Arba Atitra", quote: "Berbuat baiklah, maka kebaikan itu akan kembali kepadamu." },
-  { uid: 3, id: "Sekretaris 1", name: "Alghifari Ramadhan", quote: "Barang siapa menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan ke surga." },
-  { uid: 4, id: "Sekretaris 2", name: "Zahra Dwi Khairina", quote: "Keimanan adalah kekuatan sejati dalam menghadapi ujian kehidupan." },
-  { uid: 5, id: "Bendahara 1", name: "Khaifa Adha Mukhlis", quote: "Berdoalah kepada Allah dengan hati yang tulus dan penuh harap." },
-  { uid: 6, id: "Bendahara 2", name: "Fitri Amalia Rizky", quote: "Kesabaran adalah kunci keberhasilan yang utama." },
-  { uid: 7, id: "Kadiv Dakwah & Pendidikan", name: "Revario Sayiddina Al Habsy", quote: "Jadilah cahaya di tengah kegelapan dunia." },
-  { uid: 8, id: "Div Pendidikan & Dakwah", name: "Nanda Fazriyah", quote: "Hidup adalah ladang amal, manfaatkan sebaik mungkin." },
-  { uid: 9, id: "Div Pendidikan & Dakwah", name: "Rani Indi Putri", quote: "Bersyukurlah dalam setiap keadaan, maka hati akan selalu tenang." },
-  { uid: 10, id: "Kadiv Humas", name: "Ghifran Al Azzam", quote: "Sampaikanlah dakwah dengan hikmah dan kelembutan." },
-  { uid: 11, id: "Div Humas", name: "Rico Cahya Putra", quote: "Tegakkan shalatmu dan janganlah kamu termasuk orang-orang yang merugi." },
-  { uid: 12, id: "Div Humas", name: "Misbah'hul Anwar Putra", quote: "Janganlah putus asa dari rahmat Allah." },
-  { uid: 13, id: "Kadiv Olahraga & Kesenian", name: "Sulton Maulana Abdul Fatir", quote: "Hidup ini singkat, gunakan waktu untuk beribadah." },
-  { uid: 14, id: "Div Olahraga & Kesenian", name: "Muhamad Adrian Ramadhan Putra", quote: "Berbaik sangkalah kepada sesama muslim." },
-  { uid: 15, id: "Kadiv Pemberdayaan Perempuan", name: "Fika", quote: "Jangan takut melangkah selama niatmu benar." },
-  { uid: 16, id: "Div Pemberdayaan Perempuan", name: "Amah", quote: "Ilmu tanpa amal adalah kesia-siaan." },
-  { uid: 17, id: "Div Pemberdayaan Perempuan", name: "Yuli", quote: "Sedekah adalah cara memperkaya hati." },
-  { uid: 18, id: "Kadiv Sosial & Kemasyarakatan", name: "Rani", quote: "Hidup ini ujian, jadikan sabar sebagai perisai." },
-  { uid: 19, id: "Div Sosial & Kemasyarakatan", name: "Luna", quote: "Bersihkan hatimu dengan dzikir dan doa." },
-  { uid: 20, id: "Div Sosial & Kemasyarakatan", name: "Azizah", quote: "Jadilah pribadi yang selalu memberi manfaat." },
+  {
+    uid: 1,
+    id: "Ketua Remaja Masjid",
+    name: "Achmad Fauzan",
+    quote:
+      "Sesungguhnya Allah tidak mengubah keadaan suatu kaum sebelum mereka mengubah keadaan diri mereka sendiri.",
+  },
+  {
+    uid: 2,
+    id: "Wakil Ketua Remaja Masjid",
+    name: "Akmal Arba Atitra",
+    quote: "Berbuat baiklah, maka kebaikan itu akan kembali kepadamu.",
+  },
+  {
+    uid: 3,
+    id: "Sekretaris 1",
+    name: "Alghifari Ramadhan",
+    quote:
+      "Barang siapa menempuh jalan untuk mencari ilmu, maka Allah akan memudahkan baginya jalan ke surga.",
+  },
+  {
+    uid: 4,
+    id: "Sekretaris 2",
+    name: "Zahra Dwi Khairina",
+    quote: "Keimanan adalah kekuatan sejati dalam menghadapi ujian kehidupan.",
+  },
+  {
+    uid: 5,
+    id: "Bendahara 1",
+    name: "Khaifa Adha Mukhlis",
+    quote: "Berdoalah kepada Allah dengan hati yang tulus dan penuh harap.",
+  },
+  {
+    uid: 6,
+    id: "Bendahara 2",
+    name: "Fitri Amalia Rizky",
+    quote: "Kesabaran adalah kunci keberhasilan yang utama.",
+  },
+  {
+    uid: 7,
+    id: "Kadiv Dakwah & Pendidikan",
+    name: "Revario Sayiddina Al Habsy",
+    quote: "Jadilah cahaya di tengah kegelapan dunia.",
+  },
+  {
+    uid: 8,
+    id: "Div Pendidikan & Dakwah",
+    name: "Nanda Fazriyah",
+    quote: "Hidup adalah ladang amal, manfaatkan sebaik mungkin.",
+  },
+  {
+    uid: 9,
+    id: "Div Pendidikan & Dakwah",
+    name: "Rani Indi Putri",
+    quote: "Bersyukurlah dalam setiap keadaan, maka hati akan selalu tenang.",
+  },
+  {
+    uid: 10,
+    id: "Kadiv Humas",
+    name: "Ghifran Al Azzam",
+    quote: "Sampaikanlah dakwah dengan hikmah dan kelembutan.",
+  },
+  {
+    uid: 11,
+    id: "Div Humas",
+    name: "Rico Cahya Putra",
+    quote:
+      "Tegakkan shalatmu dan janganlah kamu termasuk orang-orang yang merugi.",
+  },
+  {
+    uid: 12,
+    id: "Div Humas",
+    name: "Misbah'hul Anwar Putra",
+    quote: "Janganlah putus asa dari rahmat Allah.",
+  },
+  {
+    uid: 13,
+    id: "Kadiv Olahraga & Kesenian",
+    name: "Sulton Maulana Abdul Fatir",
+    quote: "Hidup ini singkat, gunakan waktu untuk beribadah.",
+  },
+  {
+    uid: 14,
+    id: "Div Olahraga & Kesenian",
+    name: "Muhamad Adrian Ramadhan Putra",
+    quote: "Berbaik sangkalah kepada sesama muslim.",
+  },
+  {
+    uid: 15,
+    id: "Kadiv Pemberdayaan Perempuan",
+    name: "Fika",
+    quote: "Jangan takut melangkah selama niatmu benar.",
+  },
+  {
+    uid: 16,
+    id: "Div Pemberdayaan Perempuan",
+    name: "Amah",
+    quote: "Ilmu tanpa amal adalah kesia-siaan.",
+  },
+  {
+    uid: 17,
+    id: "Div Pemberdayaan Perempuan",
+    name: "Yuli",
+    quote: "Sedekah adalah cara memperkaya hati.",
+  },
+  {
+    uid: 18,
+    id: "Kadiv Sosial & Kemasyarakatan",
+    name: "Rani",
+    quote: "Hidup ini ujian, jadikan sabar sebagai perisai.",
+  },
+  {
+    uid: 19,
+    id: "Div Sosial & Kemasyarakatan",
+    name: "Luna",
+    quote: "Bersihkan hatimu dengan dzikir dan doa.",
+  },
+  {
+    uid: 20,
+    id: "Div Sosial & Kemasyarakatan",
+    name: "Azizah",
+    quote: "Jadilah pribadi yang selalu memberi manfaat.",
+  },
 ];
 
 const Anggotaremas = () => {
@@ -44,8 +147,8 @@ const Anggotaremas = () => {
   const displayedMembers = isDesktop
     ? members
     : showAll
-    ? members
-    : members.slice(0, maxCards);
+      ? members
+      : members.slice(0, maxCards);
 
   return (
     <div className="p-4">

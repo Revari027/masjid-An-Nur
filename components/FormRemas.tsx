@@ -5,7 +5,12 @@ const FormRemas = () => {
         <h2 className="text-2xl font-bold mb-6 text-center">Remas Form</h2>
         <form>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="name">Name</label>
+            <label
+              className="block text-sm font-medium text-gray-700 mb-2"
+              htmlFor="name"
+            >
+              Name
+            </label>
             <input
               type="text"
               id="name"
@@ -14,7 +19,12 @@ const FormRemas = () => {
             />
           </div>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="email">Email</label>
+            <label
+              className="block text-sm font-medium text-gray-700 mb-2"
+              htmlFor="email"
+            >
+              Email
+            </label>
             <input
               type="email"
               id="email"
@@ -32,6 +42,6 @@ const FormRemas = () => {
       </div>
     </div>
   );
-}
+};
 
 export default FormRemas;

@@ -2,11 +2,6 @@
 
 import React, { useEffect } from "react";
 import Image from "next/image";
-import {
-  BellIcon,
-  CalendarDaysIcon,
-  DocumentChartBarIcon,
-} from "@heroicons/react/24/outline";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -31,23 +26,9 @@ const Deskripsiremas = () => {
 
       {/* Konten */}
       <div className="container mx-auto px-4 py-24 md:py-32 relative z-10">
-        <div className="flex flex-col md:flex-row items-center justify-between">
-          {/* Kiri: Logo */}
-          <div
-            className="w-full md:w-1/3 flex justify-center md:justify-start mb-8 md:mb-0"
-            data-aos="fade-right"
-          >
-            <Image
-              src="/assets/logoremas.png"
-              alt="Logo Remaja Masjid"
-              width={200}
-              height={200}
-              className="drop-shadow-xl rounded-full"
-            />
-          </div>
-
-          {/* Kanan: Deskripsi */}
-          <div className="w-full md:w-2/3" data-aos="fade-left">
+        <div className="flex flex-col-reverse md:flex-row items-center justify-between">
+          {/* Kiri (desktop): Deskripsi, bawah (mobile) */}
+          <div className="w-full md:w-2/3 mt-10 md:mt-0" data-aos="fade-right">
             <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
               Remaja Masjid An-Nur
             </h1>
@@ -75,10 +56,24 @@ const Deskripsiremas = () => {
               </a>
             </div>
           </div>
+
+          {/* Kanan (desktop): Logo, atas (mobile) */}
+          <div
+            className="w-full md:w-1/3 flex items-center justify-center mb-10 md:mb-0"
+            data-aos="fade-left"
+          >
+            <Image
+              src="/assets/logoremas.png"
+              alt="Logo Remaja Masjid"
+              width={240}
+              height={240}
+              className="drop-shadow-xl rounded-full md:w-[240px] md:h-[240px] w-[200px] h-[200px]"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Elemen Wave */}
+      {/* Wave */}
       <div className="absolute bottom-0 left-0 right-0">
         <svg
           viewBox="0 0 1440 120"

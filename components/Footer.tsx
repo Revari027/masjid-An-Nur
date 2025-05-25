@@ -32,7 +32,10 @@ export default function FooterComponent() {
               Kontak
             </h2>
             <FooterLinkGroup col>
-              <FooterLink href="https://www.instagram.com/majelismasjid_annur/" className="!text-black">
+              <FooterLink
+                href="https://www.instagram.com/majelismasjid_annur/"
+                className="!text-black"
+              >
                 DKM Masjid An-Nur
               </FooterLink>
               <FooterLink
@@ -87,7 +90,10 @@ export default function FooterComponent() {
           </span>
           <div className="flex mt-4 sm:justify-center sm:mt-0 space-x-6">
             <FooterIcon href="#" icon={BsFacebook} />
-            <FooterIcon href="https://www.instagram.com/majelismasjid_annur/" icon={BsInstagram} />
+            <FooterIcon
+              href="https://www.instagram.com/majelismasjid_annur/"
+              icon={BsInstagram}
+            />
           </div>
         </div>
       </div>
