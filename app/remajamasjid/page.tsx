@@ -1,7 +1,7 @@
 import Sambutan from "@/components/Sambutan";
 import Image from "next/image";
 import DeskripsiRemas from "@/components/DeskripsiRemas";
-import FlipBook from "@/components/Flipbook";
+import Anggotaremas from "@/components/AnggotaRemas";
 
 const RemajaMasjid = () => {
   return (
@@ -10,6 +10,7 @@ const RemajaMasjid = () => {
       <div className="bg-white text-black px-4 pt-4 pb-20">
         <Sambutan />
       </div>
+      <Anggotaremas />
     </div>
   );
 };

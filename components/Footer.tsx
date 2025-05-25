@@ -32,11 +32,11 @@ export default function FooterComponent() {
               Kontak
             </h2>
             <FooterLinkGroup col>
-              <FooterLink href="https://flowbite.com/" className="!text-black">
+              <FooterLink href="https://www.instagram.com/majelismasjid_annur/" className="!text-black">
                 DKM Masjid An-Nur
               </FooterLink>
               <FooterLink
-                href="https://tailwindcss.com/"
+                href="https://www.instagram.com/majelismasjid_annur/"
                 className="!text-black"
               >
                 Remaja Masjid An-Nur
@@ -49,7 +49,7 @@ export default function FooterComponent() {
             </h2>
             <FooterLinkGroup col>
               <FooterLink
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/majelismasjid_annur/"
                 className="!text-black"
               >
                 Instagram
@@ -87,7 +87,7 @@ export default function FooterComponent() {
           </span>
           <div className="flex mt-4 sm:justify-center sm:mt-0 space-x-6">
             <FooterIcon href="#" icon={BsFacebook} />
-            <FooterIcon href="#" icon={BsInstagram} />
+            <FooterIcon href="https://www.instagram.com/majelismasjid_annur/" icon={BsInstagram} />
           </div>
         </div>
       </div>
