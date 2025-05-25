@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "Masjid An-Nur Website",
   description: "Ibadah dan Informasi Masjid An-Nur",
   icons: {
-    icon: "/assets/Logo_DMI.png", // Icon masjid
+    icon: "/assets/dkm.png", // Icon masjid
   },
 };
 

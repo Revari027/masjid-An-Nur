@@ -42,7 +42,7 @@ const HeroSection = () => {
             </p>
             <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
               <a
-                href="#"
+                href="#pengurus"
                 className="bg-white text-green-900 font-semibold px-8 py-3 rounded-full hover:bg-green-100 transition duration-300 text-center"
               >
                 Baca Lebih Lanjut

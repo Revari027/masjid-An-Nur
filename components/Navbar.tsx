@@ -58,8 +58,12 @@ const products = [
 ];
 
 const callsToAction = [
-  { name: "Donasi Sekarang", href: "#", icon: BanknotesIcon },
-  { name: "Hubungi Kami", href: "#", icon: ChatBubbleBottomCenterTextIcon },
+  { name: "Donasi Sekarang", href: "/donasi", icon: BanknotesIcon },
+  {
+    name: "Hubungi Kami",
+    href: "https://wa.me/+6281584742784",
+    icon: ChatBubbleBottomCenterTextIcon,
+  },
 ];
 
 export default function Navbar() {
@@ -173,10 +177,10 @@ export default function Navbar() {
         </PopoverGroup>
         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
           <a
-            href="#"
+            href="/donasi"
             className="text-sm/6 font-semibold text-green-900 flex items-center gap-1 lg:text-lg"
           >
-            <BanknotesIcon className="size-5" /> Donasi
+            <BanknotesIcon className="size-5" /> Infaq
           </a>
         </div>
       </nav>
@@ -190,10 +194,10 @@ export default function Navbar() {
         <div className="fixed inset-0 z-10" />
         <DialogPanel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-green-900/10">
           <div className="flex items-center justify-between">
-            <a href="#" className="-m-1.5 p-1.5">
+            <a href="/" className="-m-1.5 p-1.5">
               <img
                 alt=""
-                src="/assets/Logo_DMI.png" // Icon masjid
+                src="/assets/dkm.png" // Icon masjid
                 className="h-8 w-auto"
               />
             </a>
@@ -256,11 +260,11 @@ export default function Navbar() {
               </div>
               <div className="py-6">
                 <a
-                  href="#"
+                  href="/donasi"
                   className="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-green-900 hover:bg-green-50"
                 >
                   <span className="flex items-center gap-1">
-                    <BanknotesIcon className="size-5" /> Donasi
+                    <BanknotesIcon className="size-5" /> Infaq
                   </span>
                 </a>
               </div>

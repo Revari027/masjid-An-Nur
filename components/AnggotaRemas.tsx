@@ -143,7 +143,7 @@ const Anggotaremas = () => {
     return () => window.removeEventListener("resize", checkScreen);
   }, []);
 
-  const maxCards = 10;
+  const maxCards = 4;
   const displayedMembers = isDesktop
     ? members
     : showAll
@@ -169,7 +169,7 @@ const Anggotaremas = () => {
             return (
               <div
                 key={member.uid}
-                className="bg-white border border-green-700 rounded-lg shadow-md p-4 flex flex-col justify-between"
+                className="bg-green-100 border border-green-700 rounded-lg shadow-md p-4 flex flex-col justify-between"
                 style={{
                   gridColumnStart: colStart,
                   gridColumnEnd: colStart + 2,
@@ -194,7 +194,7 @@ const Anggotaremas = () => {
             return (
               <div
                 key={member.uid}
-                className="bg-white border border-green-700 rounded-lg shadow-md p-4 flex flex-col justify-between"
+                className="bg-green-100 border border-green-700 rounded-lg shadow-md p-4 flex flex-col justify-between"
               >
                 <div>
                   <h3 className="text-base font-bold text-green-900 mb-2">

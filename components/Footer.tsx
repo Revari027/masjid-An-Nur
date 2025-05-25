@@ -18,7 +18,7 @@ export default function FooterComponent() {
           <div className="!text-black">
             <a href="#" className="flex items-center space-x-3">
               <img
-                src="/assets/Logo_DMI.png"
+                src="/assets/dkm.png"
                 className="h-8"
                 alt="DKM Masjid An-Nur Logo"
               />
@@ -39,7 +39,7 @@ export default function FooterComponent() {
                 DKM Masjid An-Nur
               </FooterLink>
               <FooterLink
-                href="https://www.instagram.com/majelismasjid_annur/"
+                href="https://wa.me/62895363812328"
                 className="!text-black"
               >
                 Remaja Masjid An-Nur

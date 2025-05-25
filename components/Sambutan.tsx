@@ -7,15 +7,13 @@ const Sambutan = () => {
   const [showMoreKetua, setShowMoreKetua] = useState(false);
   const [showMoreWakil, setShowMoreWakil] = useState(false);
 
-  // Cek ukuran layar hanya di client
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
     };
 
-    handleResize(); // panggil sekali saat mount
-    window.addEventListener("resize", handleResize); // pantau perubahan ukuran
-
+    handleResize();
+    window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
@@ -72,7 +70,7 @@ Wassalamu’alaikum warahmatullahi wabarakatuh.`;
             <h2 className="text-lg font-semibold text-green-900 mb-2">
               Sambutan Ketua
             </h2>
-            <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-line">
+            <p className="text-sm md:text-lg text-gray-700 leading-relaxed whitespace-pre-line">
               {renderText(ketuaText, showMoreKetua)}
             </p>
             {isMobile && (
@@ -85,10 +83,12 @@ Wassalamu’alaikum warahmatullahi wabarakatuh.`;
                 </button>
               </div>
             )}
-            <p className="text-sm mt-4 text-green-900 font-bold">
+            <p className="text-sm md:text-lg mt-4 text-green-900 font-bold">
               Achmad Fauzan
             </p>
-            <p className="text-xs text-gray-600">Ketua Remaja Masjid</p>
+            <p className="text-xs md:text-sm text-gray-600">
+              Ketua Remaja Masjid
+            </p>
           </div>
         </div>
       </div>
@@ -110,7 +110,7 @@ Wassalamu’alaikum warahmatullahi wabarakatuh.`;
             <h2 className="text-lg font-semibold text-yellow-600 mb-2">
               Sambutan Wakil Ketua
             </h2>
-            <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-line">
+            <p className="text-sm md:text-lg text-gray-700 leading-relaxed whitespace-pre-line">
               {renderText(wakilText, showMoreWakil)}
             </p>
             {isMobile && (
@@ -123,10 +123,12 @@ Wassalamu’alaikum warahmatullahi wabarakatuh.`;
                 </button>
               </div>
             )}
-            <p className="text-sm mt-4 text-yellow-600 font-bold">
+            <p className="text-sm md:text-lg mt-4 text-yellow-600 font-bold">
               Akmal Arba Atitra
             </p>
-            <p className="text-xs text-gray-600">Wakil Ketua Remaja Masjid</p>
+            <p className="text-xs md:text-sm text-gray-600">
+              Wakil Ketua Remaja Masjid
+            </p>
           </div>
         </div>
       </div>

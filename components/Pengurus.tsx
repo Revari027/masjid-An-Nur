@@ -7,7 +7,10 @@ const Pengurus = () => {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Konten Teks */}
           <div className="lg:col-span-7 px-4 sm:px-0">
-            <h1 className="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-800 lg:text-black">
+            <h1
+              className="mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl text-gray-800 lg:text-black"
+              id="pengurus"
+            >
               Kenal Lebih Lanjut dengan Masjid An-Nur
             </h1>
 
@@ -18,7 +21,7 @@ const Pengurus = () => {
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href="#"
+                href="https://wa.me/+6281584742784"
                 className="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-white rounded-lg bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300"
               >
                 Hubungi Pengurus

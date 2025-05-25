@@ -2,6 +2,7 @@ import Sambutan from "@/components/Sambutan";
 import Image from "next/image";
 import DeskripsiRemas from "@/components/DeskripsiRemas";
 import Anggotaremas from "@/components/AnggotaRemas";
+import FormRemas from "@/components/FormRemas";
 
 const RemajaMasjid = () => {
   return (
@@ -11,6 +12,7 @@ const RemajaMasjid = () => {
         <Sambutan />
       </div>
       <Anggotaremas />
+      <FormRemas />
     </div>
   );
 };
