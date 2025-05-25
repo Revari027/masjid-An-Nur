@@ -147,7 +147,7 @@ export default function Navbar() {
           </Popover>
 
           <a
-            href="#"
+            href="/tentang"
             className="text-sm/6 font-semibold text-green-900 lg:text-lg"
           >
             Tentang
@@ -230,7 +230,7 @@ export default function Navbar() {
                   </DisclosurePanel>
                 </Disclosure>
                 <a
-                  href="#"
+                  href="/tentang"
                   className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-green-900 hover:bg-green-50"
                 >
                   Tentang

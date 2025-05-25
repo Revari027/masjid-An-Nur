@@ -68,7 +68,7 @@ const members = [
   {
     uid: 11,
     id: "Div Humas",
-    name: "Rico Cahya Putra",
+    name: "Muhammad Rico Cahya Putra",
     quote:
       "Tegakkan shalatmu dan janganlah kamu termasuk orang-orang yang merugi.",
   },
@@ -143,6 +143,12 @@ const members = [
     id: "Div Kreasi & Inovasi",
     name: "Radit",
     quote: "perang sarung adalah hal yang tidak baik, apalagi perang fisik.",
+  },
+  {
+    uid: 24,
+    id: "Div Kreasi & Inovasi",
+    name: "Zhafira Naswa",
+    quote: "Yang baik itu adalah yang bermanfaat bagi orang lain.",
   },
 ];
 
