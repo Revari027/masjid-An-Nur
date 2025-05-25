@@ -76,7 +76,7 @@ export default function Navbar() {
             <span className="sr-only">Masjid Kita</span>
             <img
               alt="Logo Masjid"
-              src="/assets/Logo_DMI.png" // Icon masjid
+              src="/assets/dkm.png" // Icon masjid
               className="h-16 w-auto"
             />
           </a>
