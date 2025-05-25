@@ -4,6 +4,7 @@ import { useState } from "react";
 import HeroSection from "@/components/Hero";
 import Pengurus from "@/components/Pengurus";
 import Dokumentasi from "@/components/Dokumentasi";
+import CardHome from "@/components/cardHome";
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -12,6 +13,7 @@ export default function Home() {
       <HeroSection />
       <Pengurus />
       <Dokumentasi />
+      <CardHome />
     </div>
   );
 }

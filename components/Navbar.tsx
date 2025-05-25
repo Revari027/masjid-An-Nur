@@ -20,34 +20,24 @@ import {
   UsersIcon,
   CalendarDaysIcon,
   HomeIcon,
+  AcademicCapIcon,
 } from "@heroicons/react/24/outline";
 import { ChevronDownIcon, BanknotesIcon } from "@heroicons/react/20/solid"; // Donasi Icon
 
 // Produk diganti dengan layanan khas masjid
 const products = [
+
   {
-    name: "Kegiatan Harian",
-    description: "Jadwal sholat dan kajian rutin",
+    name: "TPA/TPQ",
+    description: "Taman Pendidikan Al-Qur'an",
     href: "#",
-    icon: CalendarDaysIcon,
-  },
-  {
-    name: "Layanan Jamaah",
-    description: "Konsultasi, pernikahan, dan zakat",
-    href: "#",
-    icon: ChatBubbleBottomCenterTextIcon,
+    icon: AcademicCapIcon,
   },
   {
     name: "Remaja Masjid",
     description: "Gabung Remaja Masjid keren!",
     href: "/remajamasjid",
     icon: UsersIcon,
-  },
-  {
-    name: "Rumah Ibadah",
-    description: "Profil masjid dan sejarahnya",
-    href: "#",
-    icon: HomeIcon,
   },
   {
     name: "Program Sosial",

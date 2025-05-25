@@ -43,7 +43,7 @@ const Deskripsiremas = () => {
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href="#"
+                href="#kegiatanremas"
                 className="bg-white text-green-900 font-semibold px-6 py-3 rounded-full hover:bg-green-100 transition duration-300"
               >
                 Lihat Kegiatan

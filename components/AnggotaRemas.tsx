@@ -126,6 +126,24 @@ const members = [
     name: "Azizah",
     quote: "Jadilah pribadi yang selalu memberi manfaat.",
   },
+  {
+    uid: 21,
+    id: "Kadiv Kreasi & Inovasi",
+    name: "Abdillah",
+    quote: "Hafal 30 juz adalah impian setiap muslim.",
+  },
+  {
+    uid: 22,
+    id: "Div Kreasi & Inovasi",
+    name: "Rasyha Wijaya",
+    quote: "Anime hanyalah hiburan, jangan sampai mengganggu ibadah.",
+  },
+  {
+    uid: 23,
+    id: "Div Kreasi & Inovasi",
+    name: "Radit",
+    quote: "perang sarung adalah hal yang tidak baik, apalagi perang fisik.",
+  },
 ];
 
 const Anggotaremas = () => {
