@@ -30,10 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta
-          name="google-site-verification"
-          content="jHzvIoJrxjk4nJ821asCwEEPX2oNtTq32b7durXAw7w"
-        />
+        <meta name="google-site-verification" content="jHzvIoJrxjk4nJ821asCwEEPX2oNtTq32b7durXAw7w" />
         <title>Masjid An-Nur Website</title>
         <meta name="description" content="Ibadah dan Informasi Masjid An-Nur" />
         <link rel="icon" href="/assets/dkm.png" />
