@@ -20,24 +20,38 @@ const Berita = () => {
         "Remaja Masjid Jami An-Nur mengadakan halal bihalal untuk mempererat tali silaturahmi.",
       isi: `Acara ini dihadiri oleh seluruh pengurus dan anggota remaja masjid . Dalam suasana penuh kehangatan, para peserta saling bersalaman, dan saling memaafkan, para remaja masjid juga berbagi cerita dan pengalaman selama bulan Ramadan. Kegiatan ini bertujuan untuk memperkuat ukhuwah Islamiyah antar anggota remaja masjid dan meningkatkan semangat kebersamaan dalam menjalankan aktivitas keagamaan di masjid.`,
       gambar: "/assets/lebaran2.jpg",
-      tanggalUpload: "2025-04-12",
+      tanggalUpload: "2025-05-26",
     },
     {
       id: 2,
       judul: "Info! Yuk qurban di Masjid Jami An-Nur",
       deskripsi:
         "Informasi mengenai program qurban di Masjid Jami An-Nur untuk Idul Adha tahun ini.",
-      isi: `Masjid Jami An-Nur membuka pendaftaran qurban bagi masyarakat yang ingin berpartisipasi. Daging qurban akan didistribusikan kepada warga kurang mampu di lingkungan sekitar. Pendaftaran dibuka hingga H-3 Idul Adha.`,
+      isi: `Masjid Jami An-Nur membuka pendaftaran qurban bagi masyarakat yang ingin berpartisipasi. Daging qurban akan didistribusikan kepada warga kurang mampu di lingkungan sekitar.
+
+          Assalammu'alaikum Wr. Wb.
+
+          Alhamdulillah sebentar lagi kita akan menghadapi bulan Dzulhijjah yang di dalamnya terdapat ibadah Haji dan Qurban.<br><br>
+
+          Maka kami mengundang Bapak/Ibu Jama'ah untuk melaksanakan ibadah Qurban di Masjid Jami' An-Nur yang insyaa Allah akan kami terima dan salurkan. Adapun ketentuan qurban pada tahun ini adalah:
+          - Sapi 1/7 = Rp3.500.000,- / orang
+          - Kambing/Domba = Dapat diantar langsung ke Masjid mulai tanggal 8 Dzulhijjah 1446 H
+
+          “Sesungguhnya Kami telah memberikan kepadamu nikmat yang banyak, maka dirikanlah shalat karena Tuhanmu dan berkorbanlah.”
+          QS: Al-Kautsar 1-2</i>
+
+          Semoga kita diberikan kelapangan untuk dapat berqurban tahun ini dan semoga amal ibadah dan qurban Bapak/Ibu Jama'ah diterima Allah SWT. Aamiin..`,
       gambar: "/assets/qurban.jpg",
-      tanggalUpload: "2025-05-10",
+      tanggalUpload: "2025-05-26",
     },
+
     {
       id: 3,
       judul: "Seru nya malam takbir keliling di Masjid Jami An-Nur",
       deskripsi: "Takbir keliling menyambut Idul Fitri diadakan dengan meriah.",
       isi: `Kegiatan takbir keliling ini diikuti oleh warga sekitar. Dimulai dari masjid, peserta berjalan kaki sambil mengumandangkan takbir, tahmid, dan tahlil. Kegiatan ini bertujuan untuk menyemarakkan suasana Idul Fitri dan mempererat tali persaudaraan antar warga. Kegiatan ini diikuti oleh anak-anak, remaja, dan orang dewasa dengan penuh semangat. Gema takbir Dikumandangkan Oleh Anak Anak dengan penuh semangat.`,
       gambar: "/assets/takbiran.jpg",
-      tanggalUpload: "2025-05-01",
+      tanggalUpload: "2025-05-26",
     },
     {
       id: 4,
@@ -47,7 +61,7 @@ const Berita = () => {
         "remaja masjid Antusias dalam memeriahkan Maulid Nabi Muhammad SAW",
       isi: `Kegiatan ini di isi dengan Sholawat dan Hadroh dari tim hadroh Remaja Masjid Jami An-Nur selain itu kegiatan ini juga di isi oleh ceramah yang di hadiri oleh masyarakat sekitar sebagai siraman rohani.`,
       gambar: "/assets/maulid.jpg",
-      tanggalUpload: "2025-07-06",
+      tanggalUpload: "2025-05-26",
     },
     {
       id: 5,
@@ -56,7 +70,7 @@ const Berita = () => {
         "Masjid Jami An-Nur meluncurkan website resmi untuk memudahkan akses informasi.",
       isi: `Kami dengan bangga mengumumkan peluncuran website resmi Masjid Jami An-Nur. Website ini akan menjadi pusat informasi kegiatan masjid, jadwal sholat, pengumuman, dan layanan lainnya. Harapannya website ini dapat mempermudah jamaah dalam mengakses informasi terkini dan berpartisipasi dalam kegiatan masjid.`,
       gambar: "/assets/dkm.png",
-      tanggalUpload: "2025-03-27",
+      tanggalUpload: "2025-05-26",
     },
   ];
 
@@ -77,7 +91,7 @@ const Berita = () => {
         </p>
 
         <div className="mt-4">
-          <label className="block text-mb-1 font-medium">
+          <label className="block text-mb-1 font-medium mb-3 text-green-900">
             Filter Tanggal Upload
           </label>
           <select
