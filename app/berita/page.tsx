@@ -31,14 +31,14 @@ const Berita = () => {
 
           Assalammu'alaikum Wr. Wb.
 
-          Alhamdulillah sebentar lagi kita akan menghadapi bulan Dzulhijjah yang di dalamnya terdapat ibadah Haji dan Qurban.<br><br>
+          Alhamdulillah sebentar lagi kita akan menghadapi bulan Dzulhijjah yang di dalamnya terdapat ibadah Haji dan Qurban.
 
           Maka kami mengundang Bapak/Ibu Jama'ah untuk melaksanakan ibadah Qurban di Masjid Jami' An-Nur yang insyaa Allah akan kami terima dan salurkan. Adapun ketentuan qurban pada tahun ini adalah:
           - Sapi 1/7 = Rp3.500.000,- / orang
           - Kambing/Domba = Dapat diantar langsung ke Masjid mulai tanggal 8 Dzulhijjah 1446 H
 
           “Sesungguhnya Kami telah memberikan kepadamu nikmat yang banyak, maka dirikanlah shalat karena Tuhanmu dan berkorbanlah.”
-          QS: Al-Kautsar 1-2</i>
+          QS: Al-Kautsar 1-2
 
           Semoga kita diberikan kelapangan untuk dapat berqurban tahun ini dan semoga amal ibadah dan qurban Bapak/Ibu Jama'ah diterima Allah SWT. Aamiin..`,
       gambar: "/assets/qurban.jpg",
