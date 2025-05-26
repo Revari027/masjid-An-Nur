@@ -48,7 +48,7 @@ const HeroSection = () => {
                 Baca Lebih Lanjut
               </a>
               <a
-                href="#"
+                href="/AlqurandanSholat/JadwalSholat"
                 className="border-2 border-white text-white font-semibold px-8 py-3 rounded-full hover:bg-white hover:text-green-900 transition duration-300 text-center"
               >
                 Lihat Jadwal Sholat
