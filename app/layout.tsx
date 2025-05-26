@@ -15,15 +15,45 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// ✅ Meta tag Google Search Console ditambahkan dengan benar di metadata.other
 export const metadata: Metadata = {
-  title: "Masjid An-Nur Website",
-  description: "Ibadah dan Informasi Masjid An-Nur",
+  title: "Masjid An-Nur - Ibadah dan Informasi Masjid Jami An-Nur Jakarta",
+  description: "Website resmi Masjid An-Nur menyediakan jadwal sholat, info kegiatan, dan layanan ibadah di Masjid Jami An-Nur Jakarta.",
+  keywords: [
+    "Masjid An-Nur",
+    "Masjid Jami An-Nur",
+    "Masjid An Nur Jakarta",
+    "Jadwal sholat Masjid An-Nur",
+    "Masjid jami an anur",
+    "Ibadah Masjid An-Nur",
+    "Masjid Jakarta Timur",
+  ],
   icons: {
     icon: "/assets/dkm.png",
   },
   other: {
     "google-site-verification": "jHzvIoJrxjk4nJ821asCwEEPX2oNtTq32b7durXAw7w",
+  },
+  openGraph: {
+    title: "Masjid An-Nur - Ibadah dan Informasi Masjid Jami An-Nur Jakarta",
+    description: "Website resmi Masjid An-Nur menyediakan jadwal sholat, info kegiatan, dan layanan ibadah di Masjid Jami An-Nur Jakarta.",
+    url: "https://masjid-an-nur.vercel.app",
+    siteName: "Masjid An-Nur",
+    images: [
+      {
+        url: "/assets/dkm.png",
+        width: 800,
+        height: 600,
+        alt: "Logo Masjid An-Nur",
+      },
+    ],
+    locale: "id_ID",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Masjid An-Nur",
+    description: "Website resmi Masjid An-Nur menyediakan jadwal sholat dan info kegiatan masjid.",
+    images: ["/assets/dkm.png"],
   },
 };
 
@@ -33,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="id">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
