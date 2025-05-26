@@ -39,7 +39,7 @@ const Pengurus = () => {
                 </svg>
               </a>
               <a
-                href="#"
+                href="/tentang"
                 className="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-green-900 border border-green-300 rounded-lg hover:bg-green-100 focus:ring-4 focus:ring-green-100"
               >
                 Profil Pengurus

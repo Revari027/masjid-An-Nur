@@ -59,6 +59,32 @@ const Tentang = () => {
               untuk menjadi tempat ibadah, pembinaan generasi muda, dan wadah
               persatuan umat Islam di lingkungan sekitar.
             </p>
+            <div className="flex flex-wrap gap-4 mt-4 items-center justify-center md:justify-start text-center">
+              <a
+                href="#sejarah"
+                className="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-white rounded-lg bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300"
+              >
+                Sejarah
+                <svg
+                  className="w-5 h-5 ml-2 -mr-1"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#kepengurusan"
+                className="inline-flex items-center justify-center px-5 py-3 text-base font-medium bg-green-700 text-white rounded-lg hover:bg-green-800"
+              >
+                Profil Pengurus
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -68,19 +94,27 @@ const Tentang = () => {
         <div className="max-w-6xl mx-auto space-y-16">
           {/* Sejarah */}
           <div className="md:max-w-5xl">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-4">Sejarah</h2>
+            <h2
+              className="text-2xl md:text-3xl font-semibold mb-4"
+              id="sejarah"
+            >
+              Sejarah
+            </h2>
             <p className="text-base md:text-lg lg:text-xl leading-relaxed">
-              Masjid An-Nur dibangun pada tahun 1990 sebagai bentuk kepedulian
-              masyarakat terhadap kebutuhan tempat ibadah yang layak dan
-              representatif. Dalam perjalanannya, masjid ini terus berkembang
-              menjadi pusat aktivitas keislaman mulai dari kajian rutin,
-              kegiatan remaja masjid, hingga kegiatan sosial kemasyarakatan.
+              Masjid An-Nur dibangun sebagai bentuk kepedulian masyarakat
+              terhadap kebutuhan tempat ibadah yang layak dan representatif.
+              Dalam perjalanannya, masjid ini terus berkembang menjadi pusat
+              aktivitas keislaman mulai dari kajian rutin, kegiatan remaja
+              masjid, hingga kegiatan sosial kemasyarakatan.
             </p>
           </div>
 
           {/* Kepengurusan */}
           <div className="md:max-w-5xl">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-4">
+            <h2
+              className="text-2xl md:text-3xl font-semibold mb-4"
+              id="kepengurusan"
+            >
               Kepengurusan
             </h2>
             <p className="text-base md:text-lg lg:text-xl leading-relaxed">
@@ -161,8 +195,12 @@ const Tentang = () => {
 
               <div className="bg-green-100 text-green-900 p-4 rounded-lg shadow-md space-y-4">
                 <div>
-                  <p><strong>Ketua:</strong> Ust. Ahmad Fadilah S.Pd M.Pd</p>
-                  <p><strong>Sekretaris:</strong> Akbar Anas S.Pd</p>
+                  <p>
+                    <strong>Ketua:</strong> Ust. Ahmad Fadilah S.Pd M.Pd
+                  </p>
+                  <p>
+                    <strong>Sekretaris:</strong> Akbar Anas S.Pd
+                  </p>
                 </div>
                 <div>
                   <p className="font-semibold">Bendahara:</p>
@@ -179,7 +217,9 @@ const Tentang = () => {
                   </ol>
                 </div>
                 <div>
-                  <p className="font-semibold">Bidang Pendidikan dan Pelatihan:</p>
+                  <p className="font-semibold">
+                    Bidang Pendidikan dan Pelatihan:
+                  </p>
                   <ol className="list-decimal list-inside ml-2">
                     <li>Drs Sarwandi</li>
                     <li>Sudiarto</li>
@@ -259,7 +299,9 @@ const Tentang = () => {
                   className="rounded-lg"
                 />
                 <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-center text-white p-4">
-                  <h4 className="text-xl md:text-2xl font-bold">{slide.title}</h4>
+                  <h4 className="text-xl md:text-2xl font-bold">
+                    {slide.title}
+                  </h4>
                   <p className="text-sm md:text-base">{slide.subtitle}</p>
                 </div>
               </div>

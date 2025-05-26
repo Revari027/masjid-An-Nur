@@ -27,7 +27,7 @@ const cards = [
   {
     title: "TPQ & TPA",
     icon: <School size={32} />,
-    href: "/tpq",
+    href: "/tpa",
   },
   {
     title: "Tentang Kami",

@@ -21,6 +21,7 @@ import {
   CalendarDaysIcon,
   HomeIcon,
   AcademicCapIcon,
+  BookOpenIcon,
 } from "@heroicons/react/24/outline";
 import { ChevronDownIcon, BanknotesIcon } from "@heroicons/react/20/solid"; // Donasi Icon
 
@@ -29,7 +30,7 @@ const products = [
   {
     name: "TPA/TPQ",
     description: "Taman Pendidikan Al-Qur'an",
-    href: "#",
+    href: "/tpa",
     icon: AcademicCapIcon,
   },
   {
@@ -39,18 +40,18 @@ const products = [
     icon: UsersIcon,
   },
   {
-    name: "Program Sosial",
+    name: "Alqur'an digital dan Jadwal sholatl",
     description: "Bakti sosial dan penggalangan dana",
-    href: "#",
-    icon: HandRaisedIcon,
+    href: "/AlqurandanSholat",
+    icon: BookOpenIcon,
   },
 ];
 
 const callsToAction = [
-  { name: "Donasi Sekarang", href: "/donasi", icon: BanknotesIcon },
+  { name: "Infaq Sekarang", href: "/donasi", icon: BanknotesIcon },
   {
     name: "Hubungi Kami",
-    href: "https://wa.me/+6281584742784",
+    href: "/kontak",
     icon: ChatBubbleBottomCenterTextIcon,
   },
 ];
