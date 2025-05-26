@@ -38,7 +38,8 @@ const SurahDetailPage = () => {
       });
   }, [id]);
 
-  if (!surahArab || !surahIndo) return <div className="p-4">Memuat surah...</div>;
+  if (!surahArab || !surahIndo)
+    return <div className="p-4">Memuat surah...</div>;
 
   return (
     <div className="p-4 bg-white">
@@ -55,7 +56,9 @@ const SurahDetailPage = () => {
           <div key={ayahArab.numberInSurah} className="border-b pb-4">
             <p className="text-right text-xl font-arabic text-black">
               {ayahArab.text}{" "}
-              <span className="text-sm text-gray-500">({ayahArab.numberInSurah})</span>
+              <span className="text-sm text-gray-500">
+                ({ayahArab.numberInSurah})
+              </span>
             </p>
             <p className="text-left text-lg italic text-gray-700">
               {surahIndo.ayahs[index]?.text || ""}

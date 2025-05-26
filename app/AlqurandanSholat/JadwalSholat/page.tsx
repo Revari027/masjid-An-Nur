@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 
 type JadwalSholatType = {
   date: string;
@@ -15,7 +15,7 @@ type JadwalSholatType = {
 const JadwalSholat = () => {
   const [jadwalBulanan, setJadwalBulanan] = useState<JadwalSholatType[]>([]);
   const [tanggal, setTanggal] = useState(new Date());
-  const [lokasi, setLokasi] = useState('Jakarta');
+  const [lokasi, setLokasi] = useState("Jakarta");
 
   const today = new Date();
 
@@ -34,18 +34,21 @@ const JadwalSholat = () => {
         const month = tanggal.getMonth() + 1;
         const year = tanggal.getFullYear();
 
-        const response = await axios.get('https://api.aladhan.com/v1/calendarByCity', {
-          params: {
-            city: lokasi,
-            country: 'Indonesia',
-            method: 11,
-            month,
-            year,
+        const response = await axios.get(
+          "https://api.aladhan.com/v1/calendarByCity",
+          {
+            params: {
+              city: lokasi,
+              country: "Indonesia",
+              method: 11,
+              month,
+              year,
+            },
           },
-        });
+        );
 
         const data = response.data.data.map((item: any) => ({
-          date: item.date.gregorian.date.split('-').reverse().join('-'), // YYYY-MM-DD → DD-MM-YYYY
+          date: item.date.gregorian.date.split("-").reverse().join("-"), // YYYY-MM-DD → DD-MM-YYYY
           Fajr: item.timings.Fajr,
           Dhuhr: item.timings.Dhuhr,
           Asr: item.timings.Asr,
@@ -55,7 +58,7 @@ const JadwalSholat = () => {
 
         setJadwalBulanan(data);
       } catch (error) {
-        console.error('Gagal mengambil jadwal sholat:', error);
+        console.error("Gagal mengambil jadwal sholat:", error);
       }
     };
 
@@ -83,7 +86,9 @@ const JadwalSholat = () => {
       {/* Location Selector - Aligned to start */}
       <div className="flex justify-start mb-6">
         <div className="text-white">
-          <label htmlFor="kota" className="mr-2">Pilih Kota:</label>
+          <label htmlFor="kota" className="mr-2">
+            Pilih Kota:
+          </label>
           <select
             id="kota"
             value={lokasi}
@@ -108,13 +113,16 @@ const JadwalSholat = () => {
         >
           &larr;
         </button>
-        
+
         <div className="text-white text-center mx-4">
           <p className="text-xl sm:text-2xl font-semibold">
-            {tanggal.toLocaleString('id-ID', { month: 'long', year: 'numeric' })}
+            {tanggal.toLocaleString("id-ID", {
+              month: "long",
+              year: "numeric",
+            })}
           </p>
         </div>
-        
+
         <button
           onClick={handleNextMonth}
           className="bg-white text-green-900 px-3 py-1 rounded font-bold hover:bg-green-100 transition"
@@ -122,7 +130,14 @@ const JadwalSholat = () => {
           &rarr;
         </button>
       </div>
-      <p className="text-white font-medium mb-3"> scroll ke bawah untuk melihat lebih lengkap. <b>Jadwal sholat yang ada pada hari ini akan di highlight dengan </b> <b className='text-yellow-300'>warna kuning</b></p>
+      <p className="text-white font-medium mb-3">
+        {" "}
+        scroll ke bawah untuk melihat lebih lengkap.{" "}
+        <b>
+          Jadwal sholat yang ada pada hari ini akan di highlight dengan{" "}
+        </b>{" "}
+        <b className="text-yellow-300">warna kuning</b>
+      </p>
 
       {/* Prayer Schedule Table */}
       <div className="overflow-x-auto">
@@ -142,14 +157,18 @@ const JadwalSholat = () => {
               <tr
                 key={index}
                 className={`${
-                  isToday(jadwal.date) ? 'bg-yellow-500 text-black font-bold' : 'bg-green-700'
+                  isToday(jadwal.date)
+                    ? "bg-yellow-500 text-black font-bold"
+                    : "bg-green-700"
                 } hover:bg-green-600 transition`}
               >
                 <td className="py-2 px-2 border text-center">{jadwal.date}</td>
                 <td className="py-2 px-2 border text-center">{jadwal.Fajr}</td>
                 <td className="py-2 px-2 border text-center">{jadwal.Dhuhr}</td>
                 <td className="py-2 px-2 border text-center">{jadwal.Asr}</td>
-                <td className="py-2 px-2 border text-center">{jadwal.Maghrib}</td>
+                <td className="py-2 px-2 border text-center">
+                  {jadwal.Maghrib}
+                </td>
                 <td className="py-2 px-2 border text-center">{jadwal.Isha}</td>
               </tr>
             ))}
