@@ -28,7 +28,8 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     "components/Flipbook.jsx",
-    "components/Sambutan.tsx"
+    "components/Sambutan.tsx",
+    "hijri-date.d.ts"
   ],
   "exclude": ["node_modules"]
 }
