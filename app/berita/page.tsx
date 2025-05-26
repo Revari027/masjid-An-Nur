@@ -18,6 +18,9 @@ const Berita = () => {
           <div className="col-span-2 row-span-2 col-start-3 row-start-5">8</div>
           <div className="col-span-2 row-span-2 col-start-5 row-start-5">9</div>
         </div>
+        <div>
+          
+        </div>
       </div>
     </div>
   );
