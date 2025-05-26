@@ -6,7 +6,6 @@ import { PageFlip } from "page-flip";
 const FlipBook = () => {
   const flipBookRef = useRef(null);
 
-  // Daftar gambar halaman flipbook (sesuaikan path gambarmu)
   const images = [
     "/flipbook/page1.png",
     "/flipbook/page2.png",
@@ -16,26 +15,36 @@ const FlipBook = () => {
   useEffect(() => {
     if (!flipBookRef.current) return;
 
-    // Inisialisasi PageFlip dengan opsi
-    const pageFlip = new PageFlip(flipBookRef.current, {
-      width: 600,
-      height: 800,
-      size: "fixed", // ukuran tetap
-      minWidth: 315,
-      maxWidth: 1000,
-      minHeight: 420,
-      maxHeight: 1350,
-      maxShadowOpacity: 0.5,
+    const container = flipBookRef.current;
+
+    const calculateSize = () => {
+      const screenWidth = window.innerWidth;
+      let width = 600;
+      let height = 800;
+
+      if (screenWidth < 640) {
+        // Mobile: width 90% of screen
+        width = screenWidth * 0.9;
+        height = (width * 4) / 3; // ratio 3:4
+      }
+
+      return { width, height };
+    };
+
+    const { width, height } = calculateSize();
+
+    const pageFlip = new PageFlip(container, {
+      width,
+      height,
+      size: "fixed",
       showCover: true,
-      mobileScrollSupport: false,
+      maxShadowOpacity: 0.5,
+      mobileScrollSupport: true,
     });
 
-    // Buat elemen halaman dari daftar gambar
     const pages = images.map((src) => {
       const page = document.createElement("div");
       page.className = "page";
-      page.style.width = "100%";
-      page.style.height = "100%";
       page.innerHTML = `
         <img 
           src="${src}" 
@@ -46,19 +55,16 @@ const FlipBook = () => {
       return page;
     });
 
-    // Muat halaman ke flipbook
     pageFlip.loadFromHTML(pages);
 
-    // Cleanup saat komponen unmount
     return () => pageFlip.destroy();
   }, []);
 
   return (
-    <div className="w-full flex justify-center py-10">
+    <div className="w-full flex justify-center py-12  pr-5">
       <div
         ref={flipBookRef}
-        className="shadow-lg rounded-lg"
-        style={{ width: 600, height: 800 }}
+        className="flipbook-container shadow-lg rounded-lg"
       />
     </div>
   );

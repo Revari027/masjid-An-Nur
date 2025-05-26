@@ -1,5 +1,9 @@
+// file: app/tentang/page.tsx
+"use client";
+
 import Image from "next/image";
-import { Carousel } from "flowbite-react"; // Pastikan sudah install flowbite-react
+import { Carousel } from "flowbite-react";
+import FlipBook from "@/components/Flipbook"; // pastikan FlipBook.tsx sudah ada
 
 const Tentang = () => {
   const slides = [
@@ -34,7 +38,6 @@ const Tentang = () => {
 
       {/* Main Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 py-12 space-y-16">
-        
         {/* Logo & Deskripsi */}
         <div className="flex flex-col md:flex-row items-center gap-8">
           <div className="flex-shrink-0">
@@ -47,42 +50,217 @@ const Tentang = () => {
             />
           </div>
           <div className="text-center md:text-left md:max-w-3xl">
-            <h1 className="text-3xl md:text-4xl font-extrabold mb-4">Masjid An-Nur</h1>
+            <h1 className="text-3xl md:text-4xl font-extrabold mb-4">
+              Masjid An-Nur
+            </h1>
             <p className="text-base md:text-lg lg:text-xl text-gray-200 leading-relaxed">
-              Masjid An-Nur adalah pusat kegiatan keagamaan dan sosial masyarakat
-              yang berada di jantung komunitas. Kami berkomitmen untuk menjadi
-              tempat ibadah, pembinaan generasi muda, dan wadah persatuan umat Islam
-              di lingkungan sekitar.
+              Masjid An-Nur adalah pusat kegiatan keagamaan dan sosial
+              masyarakat yang berada di jantung komunitas. Kami berkomitmen
+              untuk menjadi tempat ibadah, pembinaan generasi muda, dan wadah
+              persatuan umat Islam di lingkungan sekitar.
             </p>
           </div>
         </div>
+      </div>
 
-        {/* Sejarah */}
-        <div className="md:max-w-5xl">
-          <h2 className="text-2xl md:text-3xl font-semibold mb-4">Sejarah</h2>
-          <p className="text-base md:text-lg lg:text-xl text-gray-200 leading-relaxed">
-            Masjid An-Nur dibangun pada tahun 1990 sebagai bentuk kepedulian masyarakat
-            terhadap kebutuhan tempat ibadah yang layak dan representatif. Dalam
-            perjalanannya, masjid ini terus berkembang menjadi pusat aktivitas keislaman
-            mulai dari kajian rutin, kegiatan remaja masjid, hingga kegiatan sosial
-            kemasyarakatan.
-          </p>
+      {/* SECTION PUTIH mulai dari sini */}
+      <div className="bg-white text-green-900 py-16 px-4">
+        <div className="max-w-6xl mx-auto space-y-16">
+          {/* Sejarah */}
+          <div className="md:max-w-5xl">
+            <h2 className="text-2xl md:text-3xl font-semibold mb-4">Sejarah</h2>
+            <p className="text-base md:text-lg lg:text-xl leading-relaxed">
+              Masjid An-Nur dibangun pada tahun 1990 sebagai bentuk kepedulian
+              masyarakat terhadap kebutuhan tempat ibadah yang layak dan
+              representatif. Dalam perjalanannya, masjid ini terus berkembang
+              menjadi pusat aktivitas keislaman mulai dari kajian rutin,
+              kegiatan remaja masjid, hingga kegiatan sosial kemasyarakatan.
+            </p>
+          </div>
+
+          {/* Kepengurusan */}
+          <div className="md:max-w-5xl">
+            <h2 className="text-2xl md:text-3xl font-semibold mb-4">
+              Kepengurusan
+            </h2>
+            <p className="text-base md:text-lg lg:text-xl leading-relaxed">
+              Dewan Kemakmuran Masjid (DKM) An-Nur terdiri dari para tokoh
+              masyarakat, pemuda, dan relawan yang memiliki komitmen tinggi
+              dalam memakmurkan masjid. Struktur kepengurusan mencakup Ketua,
+              Sekretaris, Bendahara, serta beberapa bidang seperti Ibadah,
+              Pendidikan, Sosial, Kewanitaan, Pembangunan, Kebersihan, dan
+              Keremajaan.
+            </p>
+          </div>
+
+          {/* Sambutan Ketua dan Foto */}
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
+            <div className="w-full md:w-1/3 flex justify-center">
+              <Image
+                src="/assets/ketuadkm.jpg"
+                alt="Ketua DKM"
+                width={300}
+                height={400}
+                className="rounded-xl shadow-lg object-cover"
+              />
+            </div>
+            <div className="w-full md:w-2/3">
+              <h3 className="text-xl md:text-2xl font-bold mb-4">
+                Sambutan Ketua DKM
+              </h3>
+              <p className="text-base md:text-lg leading-relaxed">
+                Assalamu’alaikum Warahmatullahi Wabarakatuh,
+                <br />
+                <br />
+                Alhamdulillah, segala puji bagi Allah SWT yang telah memberikan
+                kita nikmat iman dan Islam. Saya, selaku Ketua DKM Masjid
+                An-Nur, mengajak seluruh masyarakat untuk bersama-sama
+                memakmurkan masjid ini sebagai pusat ibadah, ilmu, dan
+                persaudaraan umat. Semoga kebersamaan ini membawa berkah bagi
+                kita semua.
+                <br />
+                <br />
+                Wassalamu’alaikum Warahmatullahi Wabarakatuh.
+              </p>
+              <p className="mt-4 font-md">
+                <strong>Ust. Ahmad Fadilah S.Pd M.Pd</strong>
+                <br />
+                Ketua DKM Masjid An-Nur
+              </p>
+            </div>
+          </div>
+
+          {/* Struktur + Flipbook */}
+          <div className="flex flex-col lg:flex-row gap-8">
+            {/* Struktur Card */}
+            <div className="w-full lg:w-1/2 space-y-6">
+              <h3 className="text-xl md:text-2xl font-bold mb-2">
+                Struktur Lengkap
+              </h3>
+
+              <div className="bg-red-950 text-white p-4 rounded-lg shadow-md">
+                <p className="font-semibold">Pembina:</p>
+                <ul className="list-decimal list-inside ml-2">
+                  <li>Kepala Kelurahan Cibubur</li>
+                  <li>Pimpinan Ranting DMI Kelurahan Cibubur</li>
+                  <li>Ketua RW 09 Kel.Cibubur</li>
+                  <li>LMK RW 09 Kel.cibubur</li>
+                </ul>
+              </div>
+
+              <div className="bg-yellow-500 text-white p-4 rounded-lg shadow-md">
+                <p className="font-semibold">Penasihat:</p>
+                <ul className="list-decimal list-inside ml-2">
+                  <li>H Ramlan Sungkawa,SE</li>
+                  <li>Drs H Zubaidi Yusuf</li>
+                  <li>Drs H Hasan Basri Alim,MM</li>
+                  <li>H Moch Nasir</li>
+                  <li>Umih</li>
+                </ul>
+              </div>
+
+              <div className="bg-green-100 text-green-900 p-4 rounded-lg shadow-md space-y-4">
+                <div>
+                  <p><strong>Ketua:</strong> Ust. Ahmad Fadilah S.Pd M.Pd</p>
+                  <p><strong>Sekretaris:</strong> Akbar Anas S.Pd</p>
+                </div>
+                <div>
+                  <p className="font-semibold">Bendahara:</p>
+                  <ol className="list-decimal list-inside ml-2">
+                    <li>Mohammad Reza Firdaus S.T</li>
+                    <li>Djuremi</li>
+                  </ol>
+                </div>
+                <div>
+                  <p className="font-semibold">Bidang Ibadah dan Dakwah:</p>
+                  <ol className="list-decimal list-inside ml-2">
+                    <li>Ajis Subchan</li>
+                    <li>Ibnu Syifa S.Pd</li>
+                  </ol>
+                </div>
+                <div>
+                  <p className="font-semibold">Bidang Pendidikan dan Pelatihan:</p>
+                  <ol className="list-decimal list-inside ml-2">
+                    <li>Drs Sarwandi</li>
+                    <li>Sudiarto</li>
+                    <li>Imas Sumartini S.Ag</li>
+                  </ol>
+                </div>
+                <div>
+                  <p className="font-semibold">Bidang Sarana dan Prasarana:</p>
+                  <ol className="list-decimal list-inside ml-2">
+                    <li>Soetjipto</li>
+                    <li>Tri Wibowo,SE</li>
+                    <li>Edy Supriadi</li>
+                  </ol>
+                </div>
+                <div>
+                  <p className="font-semibold">Bidang Kewanitaan:</p>
+                  <ol className="list-decimal list-inside ml-2">
+                    <li>Mimin Mintarsih</li>
+                    <li>Yati</li>
+                  </ol>
+                </div>
+                <div>
+                  <p className="font-semibold">Bidang Remaja:</p>
+                  <ol className="list-decimal list-inside ml-2">
+                    <li>Adjat Sudrajat</li>
+                    <li>Achmad Fauzan Pratama</li>
+                    <li>Revario Sayiddina Al Habsy</li>
+                  </ol>
+                </div>
+                <div>
+                  <p className="font-semibold">Bidang Dana & Humas:</p>
+                  <ol className="list-decimal list-inside ml-2">
+                    <li>Dede M Yusuf</li>
+                  </ol>
+                </div>
+                <div>
+                  <p className="font-semibold">Bidang Marbot:</p>
+                  <ol className="list-decimal list-inside ml-2">
+                    <li>Kasuri</li>
+                    <li>Supriyadi</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+
+            {/* Flipbook Component */}
+            <div className="w-full lg:w-1/2">
+              <h3 className="text-xl md:text-2xl font-bold mb-1">
+                SK Kepengurusan DKM Masjid Jami An-Nur
+              </h3>
+              <p className="text-md mb-1">geser SK untuk melihat isi nya</p>
+              <div className="inline-block w-fit rounded-lg  overflow-hidden">
+                <FlipBook />
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
 
-        {/* Galeri Carousel */}
-        <div className="h-64 sm:h-72 md:h-96 lg:h-[32rem] xl:h-[36rem] 2xl:h-[40rem] rounded-xl overflow-hidden shadow-2xl">
-          <Carousel>
+      {/* Galeri Masjid */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 py-12">
+        <h3 className="text-2xl md:text-3xl font-semibold text-center mb-8 text-white">
+          Galeri Masjid An-Nur
+        </h3>
+        <div className="h-56 sm:h-64 xl:h-80 2xl:h-96 rounded-lg overflow-hidden">
+          <Carousel slideInterval={4000}>
             {slides.map((slide, index) => (
-              <div key={index} className="relative w-full h-full">
+              <div
+                key={index}
+                className="relative w-full h-full flex items-center justify-center"
+              >
                 <Image
                   src={slide.src}
                   alt={`Slide ${index + 1}`}
-                  fill
-                  className="object-cover"
+                  layout="fill"
+                  objectFit="cover"
+                  className="rounded-lg"
                 />
-                <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-white text-center px-4">
-                  <h2 className="text-2xl md:text-4xl font-bold">{slide.title}</h2>
-                  <p className="text-base md:text-xl mt-2">{slide.subtitle}</p>
+                <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-center text-white p-4">
+                  <h4 className="text-xl md:text-2xl font-bold">{slide.title}</h4>
+                  <p className="text-sm md:text-base">{slide.subtitle}</p>
                 </div>
               </div>
             ))}

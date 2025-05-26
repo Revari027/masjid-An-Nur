@@ -26,7 +26,6 @@ import { ChevronDownIcon, BanknotesIcon } from "@heroicons/react/20/solid"; // D
 
 // Produk diganti dengan layanan khas masjid
 const products = [
-
   {
     name: "TPA/TPQ",
     description: "Taman Pendidikan Al-Qur'an",
@@ -153,13 +152,13 @@ export default function Navbar() {
             Tentang
           </a>
           <a
-            href="#"
+            href="/berita"
             className="text-sm/6 font-semibold text-green-900 lg:text-lg"
           >
             Berita
           </a>
           <a
-            href="#"
+            href="/kontak"
             className="text-sm/6 font-semibold text-green-900 lg:text-lg"
           >
             Kontak
@@ -236,13 +235,13 @@ export default function Navbar() {
                   Tentang
                 </a>
                 <a
-                  href="#"
+                  href="/berita"
                   className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-green-900 hover:bg-green-50"
                 >
                   Berita
                 </a>
                 <a
-                  href="#"
+                  href="/kontak"
                   className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-green-900 hover:bg-green-50"
                 >
                   Kontak

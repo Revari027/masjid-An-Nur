@@ -1,11 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  FaHandHoldingHeart,
-  FaPhoneAlt,
-  FaInfoCircle,
-} from "react-icons/fa";
+import { FaHandHoldingHeart, FaPhoneAlt, FaInfoCircle } from "react-icons/fa";
 
 const Donasi = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -98,14 +94,14 @@ const Donasi = () => {
                 <p className="text-right font-arabic text-xl leading-relaxed mb-2">
                   مَثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ
                   كَمَثَلِ حَبَّةٍ أَنْبَتَتْ سَبْعَ سَنَابِلَ فِي كُلِّ
-                  سُنبُلَةٍ مِّائَةُ حَبَّةٍ ۗ وَاللَّهُ يُضَاعِفُ لِمَن
-                  يَشَاءُ ۗ وَاللَّهُ وَاسِعٌ عَلِيمٌ
+                  سُنبُلَةٍ مِّائَةُ حَبَّةٍ ۗ وَاللَّهُ يُضَاعِفُ لِمَن يَشَاءُ
+                  ۗ وَاللَّهُ وَاسِعٌ عَلِيمٌ
                 </p>
                 “Perumpamaan (nafkah yang dikeluarkan oleh) orang-orang yang
-                menafkahkan hartanya di jalan Allah adalah serupa dengan
-                sebutir benih yang menumbuhkan tujuh bulir, pada tiap-tiap
-                bulir: seratus biji. Allah melipatgandakan (ganjaran) bagi siapa
-                yang Dia kehendaki.”
+                menafkahkan hartanya di jalan Allah adalah serupa dengan sebutir
+                benih yang menumbuhkan tujuh bulir, pada tiap-tiap bulir:
+                seratus biji. Allah melipatgandakan (ganjaran) bagi siapa yang
+                Dia kehendaki.”
                 <br />
                 <span className="font-semibold">[QS. Al-Baqarah: 261]</span>
               </blockquote>
@@ -121,8 +117,8 @@ const Donasi = () => {
               </ul>
 
               <p className="text-sm md:text-base mb-6">
-                Jangan tunda kebaikan, karena kesempatan tidak selalu datang
-                dua kali. Jadilah pribadi yang gemar memberi.
+                Jangan tunda kebaikan, karena kesempatan tidak selalu datang dua
+                kali. Jadilah pribadi yang gemar memberi.
               </p>
 
               {/* Video Dakwah */}
@@ -201,7 +197,8 @@ const Donasi = () => {
                       </h2>
                       <p className="text-sm text-gray-700">
                         Donasi digunakan untuk operasional masjid, kegiatan
-                        dakwah, bantuan sosial, serta perawatan fasilitas ibadah.
+                        dakwah, bantuan sosial, serta perawatan fasilitas
+                        ibadah.
                       </p>
                     </>
                   )}
