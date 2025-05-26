@@ -21,7 +21,7 @@ const Pengurus = () => {
             </p>
             <div className="flex flex-wrap gap-4">
               <a
-                href="https://wa.me/+6281584742784"
+                href="/kontak"
                 className="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-white rounded-lg bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300"
               >
                 Hubungi Pengurus
