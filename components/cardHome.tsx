@@ -12,7 +12,7 @@ const cards = [
   {
     title: "Jadwal Sholat",
     icon: <CalendarCheck size={32} />,
-    href: "/jadwal-sholat",
+    href: "/AlqurandanSholat/JadwalSholat",
   },
   {
     title: "Remaja Masjid",
@@ -22,7 +22,7 @@ const cards = [
   {
     title: "Qur'an Online",
     icon: <BookOpenCheck size={32} />,
-    href: "/quran-online",
+    href: "/AlqurandanSholat/Alquran",
   },
   {
     title: "TPQ & TPA",
