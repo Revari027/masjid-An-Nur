@@ -17,7 +17,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Masjid An-Nur - Ibadah dan Informasi Masjid Jami An-Nur Jakarta",
-  description: "Website resmi Masjid An-Nur menyediakan jadwal sholat, info kegiatan, dan layanan ibadah di Masjid Jami An-Nur Jakarta.",
+  description:
+    "Website resmi Masjid An-Nur menyediakan jadwal sholat, info kegiatan, dan layanan ibadah di Masjid Jami An-Nur Jakarta.",
   keywords: [
     "Masjid An-Nur",
     "Masjid Jami An-Nur",
@@ -35,7 +36,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Masjid An-Nur - Ibadah dan Informasi Masjid Jami An-Nur Jakarta",
-    description: "Website resmi Masjid An-Nur menyediakan jadwal sholat, info kegiatan, dan layanan ibadah di Masjid Jami An-Nur Jakarta.",
+    description:
+      "Website resmi Masjid An-Nur menyediakan jadwal sholat, info kegiatan, dan layanan ibadah di Masjid Jami An-Nur Jakarta.",
     url: "https://masjid-an-nur.vercel.app",
     siteName: "Masjid An-Nur",
     images: [
@@ -52,7 +54,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Masjid An-Nur",
-    description: "Website resmi Masjid An-Nur menyediakan jadwal sholat dan info kegiatan masjid.",
+    description:
+      "Website resmi Masjid An-Nur menyediakan jadwal sholat dan info kegiatan masjid.",
     images: ["/assets/dkm.png"],
   },
 };

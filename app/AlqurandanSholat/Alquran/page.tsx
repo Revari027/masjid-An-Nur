@@ -135,6 +135,8 @@ const surahTranslations: Record<number, { name: string; translation: string }> =
 export default function AlquranPage() {
   const [surahs, setSurahs] = useState<Surah[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     async function fetchSurahs() {
@@ -146,13 +148,19 @@ export default function AlquranPage() {
     fetchSurahs();
   }, []);
 
-  // Filter surah berdasarkan nama (bahasa Inggris)
   const filteredSurahs = surahs.filter((surah) =>
     surah.englishName.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
+  const handleSurahClick = (number: number) => {
+    setIsLoading(true);
+    setTimeout(() => {
+      router.push(`/AlqurandanSholat/Alquran/${number}`);
+    }, 800); // Biar kelihatan efek loading-nya
+  };
+
   return (
-    <div className="w-full mx-auto p-4 bg-green-900 text-white">
+    <div className="w-full mx-auto p-4 bg-green-900 text-white relative">
       <h1 className="text-2xl font-bold mb-4">Daftar Surah Al-Qur'an</h1>
 
       <input
@@ -183,19 +191,11 @@ export default function AlquranPage() {
                   ? "bg-white text-green-900"
                   : "bg-green-900 text-white";
 
-              // Pakai router untuk navigasi programatis
-              const router = useRouter();
-
-              // Handler klik tiap baris kolom
-              const handleClick = () => {
-                router.push(`/AlqurandanSholat/Alquran/${surah.number}`);
-              };
-
               return (
                 <tr
                   key={surah.number}
-                  className={`${bgColor} cursor-pointer`}
-                  onClick={handleClick}
+                  className={`${bgColor} cursor-pointer transition hover:scale-[1.01]`}
+                  onClick={() => handleSurahClick(surah.number)}
                 >
                   <td className="py-2 px-4">{surah.number}</td>
                   <td className="py-2 px-4 font-bold">{translated.name}</td>
@@ -206,6 +206,35 @@ export default function AlquranPage() {
           </tbody>
         </table>
       </div>
+
+      {isLoading && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white p-4 md:p-6 rounded-xl shadow-lg text-center animate-pulse text-green-900 w-11/12 max-w-xs md:max-w-md">
+            <svg
+              className="animate-spin h-6 w-6 md:h-8 md:w-8 mx-auto mb-3 text-green-900"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+              ></circle>
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8v8H4z"
+              ></path>
+            </svg>
+            <p className="text-sm md:text-lg font-semibold">Mohon tunggu...</p>
+            <p className="text-xs md:text-base">Al-Qur'an sedang dimuat</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
