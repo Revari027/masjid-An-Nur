@@ -27,9 +27,20 @@ export const metadata: Metadata = {
     "Masjid jami an anur",
     "Ibadah Masjid An-Nur",
     "Masjid Jakarta Timur",
+    "masjid an nur",
+    "masjid jami an nur",
+    "Masjid An-Nur Jakarta",
+    "masjid jami an-nur cibubur",
+    "cibubur",
+    "masjid di cibubur",
   ],
   icons: {
-    icon: "/assets/dkm.png",
+    icon: [
+      { url: "/assets/dkm.png", sizes: "32x32", type: "image/png" },
+      { url: "/assets/dkm.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: "/assets/dkm.png",
+    shortcut: "/assets/dkm.png",
   },
   other: {
     "google-site-verification": "jHzvIoJrxjk4nJ821asCwEEPX2oNtTq32b7durXAw7w",
