@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type BeritaType = {
   id: number;
@@ -72,15 +72,45 @@ const Berita = () => {
       gambar: "/assets/dkm.png",
       tanggalUpload: "2025-05-26",
     },
+    {
+      id: 6,
+      judul:
+        "Rapat dan sosialisasi Qurban Bersama DKM Masjid Jami An-Nur dan JULEHA (Juru Sembelih Halal)",
+      deskripsi:
+        "Rapat dan sosialisasi Qurban Bersama DKM Masjid Jami An-Nur dan JULEHA (Juru Sembelih Halal) dalam kegiatan Qurban Idul Adha di Masjid Jami An-Nur.",
+      isi: `Rapat dan sosialisasi Qurban Bersama DKM Masjid Jami An-Nur dan JULEHA (Juru Sembelih Halal) ini dilakukan untuk memastikan pelaksanaan qurban berjalan lancar dan sesuai syariat. Selain itu, sosialisasi ini juga bertujuan untuk memberikan pemahaman kepada jamaah tentang pentingnya qurban dan tata cara pelaksanaannya,mulai dari pemilihan hewan qurban yang baik, proses penyembelihan yang sesuai syariat, hingga distribusi daging qurban kepada yang berhak menerimanya.`,
+      gambar: "/assets/juleha.jpg",
+      tanggalUpload: "2025-06-02",
+    },
   ];
 
-  // State yang bisa null atau objek berita
+  // State
   const [selectedBerita, setSelectedBerita] = useState<BeritaType | null>(null);
   const [filterTanggal, setFilterTanggal] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
 
-  const filteredBerita = filterTanggal
-    ? beritaList.filter((b) => b.tanggalUpload === filterTanggal)
-    : beritaList;
+  // Urutkan berdasarkan tanggal terbaru (descending)
+  const sortedBerita = [...beritaList].sort(
+    (a, b) =>
+      new Date(b.tanggalUpload).getTime() - new Date(a.tanggalUpload).getTime(),
+  );
+
+  // Filter jika ada tanggal
+  const filtered = filterTanggal
+    ? sortedBerita.filter((b) => b.tanggalUpload === filterTanggal)
+    : sortedBerita;
+
+  // Pagination
+  const itemsPerPage = 6;
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentItems = filtered.slice(indexOfFirstItem, indexOfLastItem);
+  const totalPages = Math.ceil(filtered.length / itemsPerPage);
+
+  // Reset halaman ke 1 setiap kali filter tanggal berubah
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filterTanggal]);
 
   return (
     <div className="bg-white">
@@ -109,7 +139,7 @@ const Berita = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-          {filteredBerita.map((berita) => (
+          {currentItems.map((berita) => (
             <div
               key={berita.id}
               className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden flex flex-col"
@@ -186,6 +216,108 @@ const Berita = () => {
             </p>
           </div>
         </div>
+      )}
+      {totalPages > 1 && (
+        <nav
+          aria-label="Page navigation example"
+          className="mt-8 flex justify-center"
+        >
+          <ul className="inline-flex -space-x-px text-sm">
+            {/* Tombol Prev */}
+            <li>
+              <button
+                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                disabled={currentPage === 1}
+                className={`flex items-center justify-center px-3 h-8 ms-0 leading-tight border border-e-0 rounded-s-lg ${
+                  currentPage === 1
+                    ? "text-gray-400 bg-gray-100 border-gray-200 cursor-not-allowed"
+                    : "text-gray-500 bg-white border-gray-300 hover:bg-gray-100 hover:text-gray-700"
+                }`}
+              >
+                Previous
+              </button>
+            </li>
+
+            {/* Logic: Maksimal 5 halaman ditampilkan */}
+            {(() => {
+              const pages = [];
+              const maxVisible = 5;
+              const showEllipsis = totalPages > maxVisible;
+              let startPage = 1;
+
+              // Geser halaman kalau user udah di tengah-tengah
+              if (currentPage > 3 && showEllipsis) {
+                startPage = Math.max(currentPage - 2, 1);
+              }
+
+              let endPage = showEllipsis
+                ? Math.min(startPage + maxVisible - 1, totalPages)
+                : totalPages;
+
+              // Tambah halaman-halaman utama
+              for (let i = startPage; i <= endPage; i++) {
+                pages.push(
+                  <li key={i}>
+                    <button
+                      onClick={() => setCurrentPage(i)}
+                      className={`flex items-center justify-center px-3 h-8 leading-tight border ${
+                        currentPage === i
+                          ? "text-blue-600 border-blue-300 bg-blue-50 hover:bg-blue-100 hover:text-blue-700"
+                          : "text-gray-500 bg-white border-gray-300 hover:bg-gray-100 hover:text-gray-700"
+                      }`}
+                    >
+                      {i}
+                    </button>
+                  </li>,
+                );
+              }
+
+              // Tambah ellipsis dan halaman terakhir kalau perlu
+              if (showEllipsis && endPage < totalPages) {
+                pages.push(
+                  <li key="ellipsis">
+                    <span className="flex items-center justify-center px-3 h-8 leading-tight text-gray-400 bg-white border border-gray-300">
+                      ...
+                    </span>
+                  </li>,
+                );
+                pages.push(
+                  <li key={totalPages}>
+                    <button
+                      onClick={() => setCurrentPage(totalPages)}
+                      className={`flex items-center justify-center px-3 h-8 leading-tight border ${
+                        currentPage === totalPages
+                          ? "text-blue-600 border-blue-300 bg-blue-50 hover:bg-blue-100 hover:text-blue-700"
+                          : "text-gray-500 bg-white border-gray-300 hover:bg-gray-100 hover:text-gray-700"
+                      }`}
+                    >
+                      {totalPages}
+                    </button>
+                  </li>,
+                );
+              }
+
+              return pages;
+            })()}
+
+            {/* Tombol Next */}
+            <li>
+              <button
+                onClick={() =>
+                  setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+                }
+                disabled={currentPage === totalPages}
+                className={`flex items-center justify-center px-3 h-8 leading-tight border rounded-e-lg ${
+                  currentPage === totalPages
+                    ? "text-gray-400 bg-gray-100 border-gray-200 cursor-not-allowed"
+                    : "text-gray-500 bg-white border-gray-300 hover:bg-gray-100 hover:text-gray-700"
+                }`}
+              >
+                Next
+              </button>
+            </li>
+          </ul>
+        </nav>
       )}
     </div>
   );

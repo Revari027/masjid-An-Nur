@@ -18,6 +18,36 @@ const Tentang = () => {
       subtitle: "DKM Masjid An-Nur",
     },
     {
+      src: "/assets/galerimasjid3.jpg",
+      title: "Galeri Masjid An-Nur",
+      subtitle: "DKM Masjid An-Nur",
+    },
+    {
+      src: "/assets/galerimasjid4.jpg",
+      title: "Galeri Masjid An-Nur",
+      subtitle: "DKM Masjid An-Nur",
+    },
+    {
+      src: "/assets/galerimasjid5.jpg",
+      title: "Galeri Masjid An-Nur",
+      subtitle: "DKM Masjid An-Nur",
+    },
+    {
+      src: "/assets/galerimasjid6.jpg",
+      title: "Galeri Masjid An-Nur",
+      subtitle: "DKM Masjid An-Nur",
+    },
+    {
+      src: "/assets/galerimasjid7.jpg",
+      title: "Galeri Masjid An-Nur",
+      subtitle: "DKM Masjid An-Nur",
+    },
+    {
+      src: "/assets/galerimasjid8.jpg",
+      title: "Galeri Masjid An-Nur",
+      subtitle: "DKM Masjid An-Nur",
+    },
+    {
       src: "/assets/takbiran.jpg",
       title: "Galeri Masjid An-Nur",
       subtitle: "DKM Masjid An-Nur",
