@@ -1,23 +1,12 @@
-"use client";
+import { MessageSquareQuote, PlayCircle } from "lucide-react";
 
-import { useEffect, useState } from "react";
-
-const Sambutan = () => {
-  const [isMobile, setIsMobile] = useState(false);
-  const [showMoreKetua, setShowMoreKetua] = useState(false);
-  const [showMoreWakil, setShowMoreWakil] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const ketuaText = `Assalamu’alaikum warahmatullahi wabarakatuh.
+const greetings = [
+  {
+    name: "Achmad Fauzan",
+    role: "Ketua Remaja Masjid",
+    video: "/assets/SambutanKetua.mp4",
+    intro: "Assalamu’alaikum warahmatullahi wabarakatuh. Selamat datang di ruang digital Remaja Masjid An-Nur. Semoga ruang ini mempererat ukhuwah dan mengajak lebih banyak pemuda untuk peduli pada masjid dan dakwah.",
+    full: `Assalamu’alaikum warahmatullahi wabarakatuh.
 
 Saya, Achmad Fauzan, selaku Ketua Remaja Masjid, dengan penuh rasa syukur dan bahagia menyambut hangat kehadiran teman-teman semua di website resmi Remaja Masjid An-Nur ini. Platform ini bukan sekadar sarana informasi, tetapi juga menjadi wadah untuk mempererat ukhuwah Islamiyah di antara kita semua, khususnya generasi muda yang peduli terhadap masjid dan dakwah.
 
@@ -27,9 +16,14 @@ Kehadiran teknologi seharusnya tidak menjauhkan kita dari nilai-nilai agama, jus
 
 Mari kita manfaatkan media ini dengan sebaik-baiknya sebagai alat dakwah yang kreatif dan konstruktif, agar semangat mencintai masjid tidak hanya tumbuh dalam hati, tetapi juga tercermin dalam tindakan nyata. Semoga setiap langkah kecil yang kita lakukan melalui website ini menjadi amal jariyah yang terus mengalir pahalanya.
 
-Wassalamu’alaikum warahmatullahi wabarakatuh.`;
-
-  const wakilText = `Assalamu’alaikum warahmatullahi wabarakatuh.
+Wassalamu’alaikum warahmatullahi wabarakatuh.`,
+  },
+  {
+    name: "Akmal Arba Atitra",
+    role: "Wakil Ketua Remaja Masjid",
+    video: "/assets/SambutanWakil.mp4",
+    intro: "Assalamu’alaikum warahmatullahi wabarakatuh. Remaja masjid memiliki peran dalam menjaga dan memakmurkan masjid. Kebersamaan menjadi dasar untuk menghadirkan kegiatan yang bermanfaat bagi sesama.",
+    full: `Assalamu’alaikum warahmatullahi wabarakatuh.
 
 Saya, Akmal Arba Atitra, selaku Wakil Ketua Remaja Masjid An-Nur, mengucapkan salam hangat kepada seluruh pengunjung website ini. Kehadiran teman-teman di sini merupakan bagian dari semangat kolektif kita untuk terus memperkuat peran remaja dalam kehidupan beragama dan bermasyarakat. Semoga platform ini dapat menjadi jembatan yang menghubungkan hati-hati yang rindu akan kebaikan, serta menjadi media penyebaran nilai-nilai Islam yang penuh rahmat dan kasih sayang.
 
@@ -39,101 +33,39 @@ Kami percaya bahwa dakwah tidak terbatas di atas mimbar, melainkan bisa hadir me
 
 Dengan penuh harapan, saya mengajak seluruh remaja untuk terus menyalakan semangat kepedulian, saling mendukung satu sama lain, dan terus belajar demi menciptakan generasi muda yang tangguh, cerdas, dan berakhlak mulia. Semoga setiap niat baik kita mendapatkan ridha Allah SWT dan membawa manfaat yang luas bagi umat.
 
-Wassalamu’alaikum warahmatullahi wabarakatuh.`;
+Wassalamu’alaikum warahmatullahi wabarakatuh.`,
+  },
+];
 
-  const renderText = (text: string, showMore: boolean) => {
-    const maxChars = 200;
-    if (!isMobile || showMore) return text;
-    return text.length > maxChars ? text.substring(0, maxChars) + "..." : text;
-  };
-
+export default function Sambutan() {
   return (
-    <div className="w-full py-12 px-4 md:px-12 bg-white">
-      <h2 className="text-4xl text-green-900 font-bold mb-8" id="tentang">
-        Tentang Kami
-      </h2>
-
-      {/* Card Ketua */}
-      <div className="bg-white rounded-xl shadow-md border border-green-900 overflow-hidden mb-8 w-full">
-        <div className="flex flex-col md:flex-row w-full">
-          <div className="flex justify-center items-center md:w-1/3 p-4">
-            <video
-              src="/assets/SambutanKetua.mp4"
-              className="rounded-lg object-cover w-full h-full"
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-          </div>
-          <div className="p-4 md:w-2/3">
-            <h2 className="text-lg font-semibold text-green-900 mb-2">
-              Sambutan Ketua
-            </h2>
-            <p className="text-sm md:text-lg text-gray-700 leading-relaxed whitespace-pre-line">
-              {renderText(ketuaText, showMoreKetua)}
-            </p>
-            {isMobile && (
-              <div className="mt-2">
-                <button
-                  onClick={() => setShowMoreKetua(!showMoreKetua)}
-                  className="text-green-700 text-sm font-medium underline"
-                >
-                  {showMoreKetua ? "Tutup" : "Baca Selengkapnya"}
-                </button>
+    <section id="tentang" className="scroll-mt-24 px-5 py-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">Suara dari pengurus muda</h2>
+          <p className="mt-4 leading-7 text-slate-600">Kenali semangat yang menggerakkan Remaja Masjid An-Nur lewat sambutan ketua dan wakil ketua.</p>
+        </div>
+        <div className="mt-9 grid gap-6 lg:grid-cols-2">
+          {greetings.map(greeting => (
+            <article key={greeting.name} className="overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div className="relative bg-emerald-950">
+                <video src={greeting.video} controls preload="metadata" playsInline className="aspect-video w-full object-contain" aria-label={"Video sambutan " + greeting.role} />
+                <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-emerald-950/80 p-2 text-amber-200"><PlayCircle size={20} /></span>
               </div>
-            )}
-            <p className="text-sm md:text-lg mt-4 text-green-900 font-bold">
-              Achmad Fauzan
-            </p>
-            <p className="text-xs md:text-sm text-gray-600">
-              Ketua Remaja Masjid
-            </p>
-          </div>
+              <div className="p-6 sm:p-8">
+                <MessageSquareQuote size={28} className="text-amber-600" />
+                <h3 className="mt-4 text-xl font-bold text-emerald-950">{greeting.name}</h3>
+                <p className="mt-1 text-sm font-semibold text-emerald-700">{greeting.role}</p>
+                <p className="mt-5 leading-7 text-slate-700">{greeting.intro}</p>
+                <details className="group mt-4 border-t border-emerald-100 pt-4">
+                  <summary className="cursor-pointer list-none font-bold text-emerald-800 marker:hidden">Baca sambutan lengkap <span className="ml-1 inline-block transition-transform group-open:rotate-90">→</span></summary>
+                  <p className="mt-4 whitespace-pre-line leading-7 text-slate-600">{greeting.full}</p>
+                </details>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
-
-      {/* Card Wakil */}
-      <div className="bg-white rounded-xl shadow-md border border-yellow-400 overflow-hidden w-full">
-        <div className="flex flex-col md:flex-row w-full">
-          <div className="flex justify-center items-center md:w-1/3 p-4">
-            <video
-              src="/assets/SambutanWakil.mp4"
-              className="rounded-lg object-cover w-full h-full"
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-          </div>
-          <div className="p-4 md:w-2/3">
-            <h2 className="text-lg font-semibold text-yellow-600 mb-2">
-              Sambutan Wakil Ketua
-            </h2>
-            <p className="text-sm md:text-lg text-gray-700 leading-relaxed whitespace-pre-line">
-              {renderText(wakilText, showMoreWakil)}
-            </p>
-            {isMobile && (
-              <div className="mt-2">
-                <button
-                  onClick={() => setShowMoreWakil(!showMoreWakil)}
-                  className="text-yellow-600 text-sm font-medium underline"
-                >
-                  {showMoreWakil ? "Tutup" : "Baca Selengkapnya"}
-                </button>
-              </div>
-            )}
-            <p className="text-sm md:text-lg mt-4 text-yellow-600 font-bold">
-              Akmal Arba Atitra
-            </p>
-            <p className="text-xs md:text-sm text-gray-600">
-              Wakil Ketua Remaja Masjid
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
   );
-};
-
-export default Sambutan;
+}

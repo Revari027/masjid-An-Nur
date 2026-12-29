@@ -1,21 +1,11 @@
 // app/layout.tsx
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import FooterComponent from "@/components/Footer";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
+  metadataBase: new URL("https://masjid-an-nur.vercel.app"),
   title: "Masjid An-Nur - Ibadah dan Informasi Masjid Jami An-Nur Jakarta",
   description:
     "Website resmi Masjid An-Nur menyediakan jadwal sholat, info kegiatan, dan layanan ibadah di Masjid Jami An-Nur Jakarta.",
@@ -78,9 +68,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <Navbar />
         {children}
         <FooterComponent />

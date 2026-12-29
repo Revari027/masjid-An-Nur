@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowRight } from "lucide-react";
 
 type BeritaType = {
   id: number;
@@ -113,9 +114,10 @@ const Berita = () => {
   }, [filterTanggal]);
 
   return (
-    <div className="bg-white">
+    <div className="islamic-page min-h-screen">
+      <div className="islamic-hero pattern-grid px-5 py-16 text-white"><div className="mx-auto max-w-7xl"><h1 className="display-title mt-5">Cerita & <em>kegiatan</em></h1><p className="mt-5 max-w-xl text-emerald-50/85">Ikuti kabar dan momen kebersamaan di Masjid An-Nur.</p></div></div>
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold text-green-900">Berita Terbaru</h1>
+        <h2 className="text-3xl font-bold text-green-900">Berita Terbaru</h2>
         <p className="mt-4 text-lg text-green-700">
           Dapatkan informasi terbaru tentang kegiatan dan berita terkini.
         </p>
@@ -127,7 +129,7 @@ const Berita = () => {
           <select
             value={filterTanggal}
             onChange={(e) => setFilterTanggal(e.target.value)}
-            className="bg-green-900 text-white rounded px-3 py-2"
+            className="rounded-xl border border-emerald-200 bg-white px-4 py-3 text-emerald-900 shadow-sm outline-none focus:ring-2 focus:ring-emerald-500"
           >
             <option value="">Semua Tanggal</option>
             {[...new Set(beritaList.map((b) => b.tanggalUpload))].map((tgl) => (
@@ -142,10 +144,10 @@ const Berita = () => {
           {currentItems.map((berita) => (
             <div
               key={berita.id}
-              className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden flex flex-col"
+              className="reveal-card flex flex-col overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
             >
               <img
-                className="w-full h-40 object-cover"
+                className="h-48 w-full object-cover"
                 src={berita.gambar}
                 alt={`Gambar untuk ${berita.judul}`}
               />
@@ -166,20 +168,7 @@ const Berita = () => {
                   className="mt-auto inline-flex items-center px-3 py-2 text-sm font-medium text-white bg-green-900 rounded-lg hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300"
                 >
                   Baca Selengkapnya
-                  <svg
-                    className="ms-2 w-3.5 h-3.5"
-                    fill="none"
-                    viewBox="0 0 14 10"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M1 5h12m0 0L9 1m4 4L9 9"
-                    />
-                  </svg>
+                    <ArrowRight className="ms-2 h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>

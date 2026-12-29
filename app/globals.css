@@ -1,5 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Amiri&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,7 +7,8 @@ html {
   scroll-behavior: smooth;
 }
 .font-arabic {
-  font-family: "Amiri", serif;
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  font-feature-settings: "kern";
 }
 
 :root {
@@ -24,10 +24,45 @@ html {
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: "DM Sans", Arial, Helvetica, sans-serif;
+  color: #143b32;
+  background: #f6f8f2;
+  font-family: "Plus Jakarta Sans", "DM Sans", Arial, sans-serif;
 }
+.islamic-page { background: radial-gradient(circle at 4% 10%,#e8f4e9 0,transparent 28%),radial-gradient(circle at 95% 70%,#f6eed9 0,transparent 30%),#f7f8f3; }
+.islamic-hero { background: radial-gradient(circle at 80% 20%,#14745b 0,transparent 40%),linear-gradient(125deg,#062c29,#07553f 65%,#084a3e); }
+.pattern-grid { position:relative; }
+.pattern-grid:before { content:"";position:absolute;inset:0;opacity:.13;background-image:linear-gradient(30deg,#fff 1px,transparent 1px),linear-gradient(150deg,#fff 1px,transparent 1px);background-size:54px 94px;mask-image:linear-gradient(to right,transparent,#000);pointer-events:none; }
+.display-title { font-size:clamp(2.75rem,6vw,5.5rem);font-weight:800;line-height:1.08;letter-spacing:-.055em; }
+.display-title em { color:#f2cf83;font-style:normal; }
+.arabic-ornament { font-family:"Noto Naskh Arabic",serif;font-size:clamp(1.35rem,4vw,3rem);line-height:1.8;max-width:100%;overflow-wrap:anywhere;text-align:center;color:#f6d58b;opacity:.9;filter:drop-shadow(0 8px 20px #0004); }
+.glass-card { background:#ffffffed;backdrop-filter:blur(18px);border:1px solid #fff; }
+.surah-card { display:flex;align-items:center;gap:1rem;min-height:132px;padding:1.15rem;border:1px solid #dcebe2;border-radius:1.25rem;background:#fff;box-shadow:0 8px 30px #0d563710;transition:transform .35s,box-shadow .35s,border-color .35s; }
+.surah-card:hover { transform:translateY(-6px) rotateX(3deg);box-shadow:0 18px 35px #0d563722;border-color:#91c5a7; }
+.surah-number { flex:none;width:3rem;height:3rem;display:grid;place-items:center;border:1px solid #b7d7c3;border-radius:1rem;background:#edf8ed;color:#0b6548;font-weight:800; }
+.icon-button { display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:.75rem;background:#eaf5ed;color:#0c6b4d;transition:transform .25s,background .25s; }
+.icon-button:hover { transform:translateY(-3px);background:#cce9d5; }
+.ayat-card { transition:box-shadow .3s,transform .3s,background .3s; }
+.ayat-card:hover,.ayat-card:target { box-shadow:0 18px 40px #175c3019;transform:translateY(-2px);background:#fffefb; }
+.prayer-tile { background:#fff;border:1px solid #d7e9df;color:#0b5a46;box-shadow:0 12px 30px #0b50320e;transition:transform .3s,box-shadow .3s; }
+.prayer-tile:hover { transform:translateY(-6px) rotateY(5deg);box-shadow:0 20px 32px #0b503322; }
+.prayer-tile-active { background:linear-gradient(150deg,#f9e7b6,#fff8e7);border-color:#ddb96e;color:#71511e; }
+.reveal-card { animation:rise-in .65s both; }
+@keyframes rise-in { from {opacity:0;transform:translateY(22px)} to {opacity:1;transform:translateY(0)} }
+.float-slow { animation:float-slow 7s ease-in-out infinite; }
+.nav-link { color:#174e3e;font-size:.875rem;font-weight:700;transition:color .2s;white-space:nowrap; }
+.nav-link:hover { color:#bd8835; }
+.nav-menu-item { display:flex;align-items:center;gap:.8rem;border-radius:.75rem;padding:.85rem;color:#145840;font-size:.875rem;font-weight:700; }
+.nav-menu-item:hover { background:#e9f6eb; }
+.perspective-hero { perspective:1000px; }
+.mushaf-shell { background:radial-gradient(circle at 15% 5%,#e7efe6 0,transparent 30%),#f5f2e9; }
+.mushaf-page { position:relative;overflow:hidden;border:1px solid #d9d3bf;border-radius:1.5rem;background:#fffdf5;padding:clamp(1.25rem,5vw,3.5rem);box-shadow:0 14px 42px #21382314,inset 0 0 0 6px #fffdf5,inset 0 0 0 7px #e2dbc5; }
+.mushaf-page:before { content:"";pointer-events:none;position:absolute;inset:13px;border:1px solid #e2dbc5;border-radius:1rem; }
+.mushaf-heading { position:relative;display:flex;align-items:center;justify-content:center;gap:1rem;padding:1rem 0;text-align:center; }
+.mushaf-heading-line { width:clamp(1.5rem,10vw,6rem);height:1px;background:linear-gradient(90deg,transparent,#a7b9a2,transparent); }
+.mushaf-verses { position:relative;font-size:clamp(1.6rem,3.4vw,2.25rem);line-height:2.35;text-align:justify;text-align-last:center;color:#123f32;overflow-wrap:anywhere; }
+.mushaf-verse-number { display:inline-flex;align-items:center;justify-content:center;min-width:1.65em;height:1.65em;margin:0 .1em;border:1px solid #b8aa7c;border-radius:50%;font-size:.63em;line-height:1;color:#876a30;vertical-align:middle;white-space:nowrap; }
+@keyframes float-slow { 50% {transform:translateY(-16px) rotate(3deg)} }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .flipbook-container {
   width: 100%;

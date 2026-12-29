@@ -1,45 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { Book, Clock } from "lucide-react";
-
-const MenuQuranSholat = () => {
-  return (
-    <div className="min-h-screen bg-green-900 py-12 px-4 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold text-center text-white mb-10">
-        Menu Quran dan Sholat
-      </h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        {/* Card Alquran Online */}
-        <Link
-          href="/AlqurandanSholat/Alquran"
-          className="bg-white rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300 p-6 flex flex-col items-center text-center"
-        >
-          <Book className="w-12 h-12 text-green-700 mb-4" />
-          <h2 className="text-xl font-semibold text-green-900 mb-2">
-            Alquran Online
-          </h2>
-          <p className="text-gray-700">
-            Baca dan pelajari Alquran di mana saja secara online.
-          </p>
-        </Link>
-
-        {/* Card Jadwal Sholat */}
-        <Link
-          href="/AlqurandanSholat/JadwalSholat"
-          className="bg-white rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300 p-6 flex flex-col items-center text-center"
-        >
-          <Clock className="w-12 h-12 text-green-700 mb-4" />
-          <h2 className="text-xl font-semibold text-green-900 mb-2">
-            Jadwal Sholat
-          </h2>
-          <p className="text-gray-700">
-            Lihat waktu sholat harian berdasarkan lokasi kamu.
-          </p>
-        </Link>
-      </div>
-    </div>
-  );
-};
-
-export default MenuQuranSholat;
+import { ArrowRight, BookOpen, Clock3 } from "lucide-react";
+export default function MenuQuranSholat(){
+  return <main className="islamic-page min-h-screen pb-24"><section className="islamic-hero pattern-grid px-5 py-20 text-center text-white"><h1 className="display-title mt-5">Dekat dengan <em>kebaikan</em></h1><p className="mx-auto mt-5 max-w-xl text-emerald-50/85">Temani hari dengan bacaan Al-Qur’an dan persiapkan sholat tepat waktu.</p></section><div className="relative z-10 mx-auto -mt-8 grid max-w-5xl gap-6 px-5 md:grid-cols-2">{[{href:"/AlqurandanSholat/Alquran",title:"Al-Qur’an Digital",description:"Jelajahi 114 surah dengan tulisan Arab yang nyaman dibaca, latin, terjemahan Indonesia, dan audio ayat.",icon:BookOpen},{href:"/AlqurandanSholat/JadwalSholat",title:"Jadwal Sholat",description:"Lihat lima waktu sholat, jadwal bulanan, serta hitung mundur menuju waktu sholat berikutnya.",icon:Clock3}].map((item,i)=><Link key={item.href} href={item.href} className="group reveal-card rounded-3xl border border-emerald-900/10 bg-white p-8 shadow-xl shadow-emerald-900/10 transition duration-300 hover:-translate-y-2 hover:shadow-2xl" style={{animationDelay:i*100+"ms"}}><div className="mb-8 inline-flex rounded-2xl bg-emerald-100 p-5 text-emerald-800 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110"><item.icon size={36} strokeWidth={1.6}/></div><h2 className="mt-3 text-3xl font-bold text-emerald-950">{item.title}</h2><p className="mt-4 min-h-20 leading-7 text-slate-600">{item.description}</p><span className="mt-6 inline-flex items-center gap-2 font-bold text-emerald-700">Mulai jelajahi <ArrowRight size={18} className="transition-transform group-hover:translate-x-2"/></span></Link>)}</div></main>;
+}

@@ -23,23 +23,25 @@ const Dokumentasi = () => {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4">
-      <p className="text-center font-semibold text-black text-2xl sm:text-3xl md:text-4xl my-5 whitespace-nowrap">
+    <section className="mx-auto max-w-7xl px-5 py-16">
+
+      <h2 className="my-4 text-center text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">
         Dokumentasi Kegiatan
-      </p>
+      </h2>
+      <p className="mx-auto mb-8 max-w-xl text-center text-slate-600">Cerita dan kenangan dari kegiatan yang mempererat ukhuwah di Masjid An-Nur.</p>
 
       {/* Carousel */}
-      <div className="h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[30rem] 2xl:h-[36rem] rounded-xl overflow-hidden shadow-lg">
+      <div className="h-64 overflow-hidden rounded-3xl shadow-xl sm:h-80 md:h-[28rem]">
         <Carousel>
           {slides.map((slide, index) => (
             <div key={index} className="relative w-full h-full">
               <Image
                 src={slide.src}
-                alt={`Slide ${index + 1}`}
+                alt={slide.title}
                 fill
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-white text-center px-4">
+              <div className="absolute inset-0 flex flex-col items-center justify-end bg-gradient-to-t from-emerald-950/85 via-black/20 to-transparent px-4 pb-12 text-center text-white">
                 <h2 className="text-2xl md:text-3xl font-bold">
                   {slide.title}
                 </h2>
@@ -49,7 +51,7 @@ const Dokumentasi = () => {
           ))}
         </Carousel>
       </div>
-    </div>
+    </section>
   );
 };
 
